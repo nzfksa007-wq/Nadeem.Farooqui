@@ -1,59 +1,25 @@
 'use strict';
 (() => {
- const priorities = {
-  hire: {label:'FOR RECRUITERS & HIRING MANAGERS', title:'Practical leadership, from stock to dispatch.',copy:'21+ years across Saudi Arabia and the UAE, including warehouse supervision, inventory controls and six years in outbound logistics coordination. Immediately available in Riyadh.', items:['Warehouse, inventory, logistics and operations roles','SAP MM/WM, Excel and Power BI','Hands-on team supervision and cross-functional coordination'],link:'about.html#career',action:'Explore the career timeline',type:'Employment opportunity'},
-  inventory: {label:'FOR INVENTORY TEAMS',title:'Bring stock records and physical reality closer.',copy:'Explore cycle counting, SAP reconciliation and replenishment reviews that make inventory exceptions easier to investigate.',items:['Identify recurring stock variances','Connect receipts, issues and location records','Review safety stock and inactive materials'],link:'case-study-1.html',action:'Explore inventory controls',type:'Inventory control'},
-  flow: {label:'FOR WAREHOUSE & OPERATIONS TEAMS',title:'Follow the work, then improve the handover.',copy:'Look at receiving, location control, picking and dispatch together. Clear responsibilities and timely records help the whole operation.',items:['Review material and document readiness','Clarify SOPs, work allocation and exceptions','Make dispatch handovers traceable'],link:'case-study-4.html',action:'Explore warehouse execution',type:'Warehouse operations'},
-  reporting: {label:'FOR DECISION MAKERS',title:'Turn daily records into clear priorities.',copy:'Use Excel and Power BI to focus attention on stock risks, replenishment exceptions and warehouse KPIs.',items:['Agree the decision before building the report','Check data definitions and record quality','Keep exceptions, owners and actions visible'],link:'services.html',action:'Explore reporting support',type:'Dashboards and reporting'}
- };
- const explorer=document.querySelector('[data-priority-explorer]');
- let selected='hire';
- if(explorer){
-  explorer.querySelectorAll('[data-priority]').forEach(button=>button.addEventListener('click',()=>{
-   selected=button.dataset.priority; const p=priorities[selected]; if(!p)return;
-   explorer.querySelectorAll('[data-priority]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-   explorer.querySelector('[data-focus-label]').textContent=p.label;
-   explorer.querySelector('[data-focus-title]').textContent=p.title;
-   explorer.querySelector('[data-focus-copy]').textContent=p.copy;
-   const list=explorer.querySelector('[data-focus-list]');list.replaceChildren(...p.items.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
-   const link=explorer.querySelector('[data-focus-link]');link.href=p.link;link.textContent=p.action;
-  }));
-  explorer.querySelector('[data-start-inquiry]').addEventListener('click',()=>{
-   const type=document.getElementById('inquiry-type');if(type)type.value=priorities[selected].type;
-   document.getElementById('contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-   document.getElementById('name').focus({preventScroll:true});
-  });
- }
  const form=document.getElementById('contact-form'), preview=document.getElementById('inquiry-preview');
  if(form&&preview){
-  const draft=document.getElementById('inquiry-draft'), status=document.getElementById('draft-status');
-  const email=document.getElementById('open-email'),whatsapp=document.getElementById('open-whatsapp');
-  let subject='Role or project inquiry';
-  const updateLinks=()=>{email.href='mailto:nadeem.farooqui1@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft.value);whatsapp.href='https://wa.me/966565706773?text='+encodeURIComponent(draft.value);};
-  form.addEventListener('submit',event=>{
-   event.preventDefault(); if(!form.reportValidity())return;
-   const data=new FormData(form), name=String(data.get('name')||'').trim(),challenge=String(data.get('challenge')||'').trim();
-   if(!name||!challenge){document.getElementById('form-note').textContent='Please enter your name and a short outline using more than spaces.';return;}
-   const type=String(data.get('type')||'Role or project'),region=String(data.get('region')||'');
-   subject=type+' — '+region;
-   draft.value='Hello Nadeem,\n\nMy name is '+name+'. I would like to discuss: '+type+'.\nLocation: '+region+'\n\n'+challenge+'\n\nPlease let me know a convenient next step.\n\nRegards,\n'+name;
-   preview.hidden=false;updateLinks();document.getElementById('form-note').textContent='Draft ready. Review it below, then choose a channel. Nothing has been sent.';draft.focus();
-  });
-  draft.addEventListener('input',updateLinks);
-  document.getElementById('copy-inquiry').addEventListener('click',async()=>{
-   try{await navigator.clipboard.writeText(draft.value);status.textContent='Draft copied. Paste it into your preferred messaging app.';}
-   catch{draft.focus();draft.select();status.textContent='Select and copy the draft using your keyboard or device menu.';}
-  });
+  const draft=document.getElementById('inquiry-draft'),status=document.getElementById('draft-status'),email=document.getElementById('open-email'),whatsapp=document.getElementById('open-whatsapp');let subject='Supply chain project inquiry';
+  const update=()=>{email.href='mailto:nadeem.farooqui1@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft.value);whatsapp.href='https://wa.me/966565706773?text='+encodeURIComponent(draft.value);};
+  form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form),name=String(data.get('name')||'').trim(),challenge=String(data.get('challenge')||'').trim();if(!name||!challenge){document.getElementById('form-note').textContent='Please enter your name and a short outline using more than spaces.';return;}const type=String(data.get('type')||'Supply chain project'),region=String(data.get('region')||'');subject=type+' — '+region;draft.value='Hello Nadeem,\n\nMy name is '+name+'. I would like to discuss: '+type+'.\nOperation: '+region+'\n\n'+challenge+'\n\nPlease let me know a convenient next step.\n\nRegards,\n'+name;preview.hidden=false;update();document.getElementById('form-note').textContent='Draft ready. Review it below, then choose a channel. Nothing has been sent.';draft.focus();});
+  draft.addEventListener('input',update);document.getElementById('copy-inquiry').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft.value);status.textContent='Draft copied. Paste it into your preferred messaging app.';}catch{draft.focus();draft.select();status.textContent='Select and copy the draft using your keyboard or device menu.';}});
  }
- document.querySelectorAll('[data-case-filter]').forEach(button=>button.addEventListener('click',()=>{
-  const filter=button.dataset.caseFilter;let count=0;
-  document.querySelectorAll('[data-case-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  document.querySelectorAll('[data-case-category]').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.caseCategory!==filter;if(!card.hidden)count++;});
-  document.getElementById('case-filter-status').textContent='Showing '+count+' of 5 studies';
- }));
- document.querySelectorAll('[data-case-explorer]').forEach(group=>{
-  const select=index=>{group.querySelectorAll('[data-case-step]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.caseStep===index)));group.querySelectorAll('[data-case-panel]').forEach(p=>p.hidden=p.dataset.casePanel!==index);};
-  group.querySelectorAll('[data-case-step]').forEach(button=>button.addEventListener('click',()=>select(button.dataset.caseStep)));
-  select('0');
- });
+ document.querySelectorAll('[data-case-filter]').forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.caseFilter;let count=0;document.querySelectorAll('[data-case-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-case-category]').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.caseCategory!==filter;if(!card.hidden)count++;});document.getElementById('case-filter-status').textContent='Showing '+count+' of 5 studies';}));
+ document.querySelectorAll('[data-case-explorer]').forEach(group=>{const select=index=>{group.querySelectorAll('[data-case-step]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.caseStep===index)));group.querySelectorAll('[data-case-panel]').forEach(p=>p.hidden=p.dataset.casePanel!==index);};group.querySelectorAll('[data-case-step]').forEach(button=>button.addEventListener('click',()=>select(button.dataset.caseStep)));select('0');});
+ const board=document.querySelector('[data-report-demo]'),model=window.InventoryDemo;
+ if(board&&model){
+  let view='availability';const group=document.getElementById('report-group');const money=value=>new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(value);const text=(id,value)=>document.getElementById(id).textContent=value;
+  const render=()=>{const data=model.select(group.value),m=model.metrics(data);text('report-count',m.count);text('report-gap',m.gaps);text('report-value',money(m.value));text('report-aged',money(m.aged));
+   const chart=model.bars(data,view),max=Math.max(...chart.map(b=>b.value),1),bars=document.getElementById('report-bars');bars.replaceChildren(...chart.map((bar,i)=>{const row=document.createElement('div');row.className='report-bar-row';const label=document.createElement('span');label.textContent=bar.label;const track=document.createElement('span');track.className='report-bar-track';const fill=document.createElement('span');fill.className='report-bar-fill';fill.style.width=(bar.value/max*100)+'%';fill.style.animationDelay=(i*.08)+'s';track.append(fill);const value=document.createElement('strong');value.textContent=(view==='value'?'SAR ':'')+money(bar.value);row.append(label,track,value);return row;}));
+   const title=view==='value'?'Stock value by material group':view==='age'?'Materials with stock, by inactivity':'Materials by stock position';text('report-chart-label',title);bars.setAttribute('aria-label',title+'. '+chart.map(b=>b.label+': '+b.value+(view==='value'?' SAR':' materials')).join('. '));
+   const messages={availability:['Check the demand behind the gap.',m.gaps+' of '+m.count+' materials are below their illustrative minimum. A stock gap is a review signal; criticality and demand determine the response.',['Validate critical demand and lead time.','Check outstanding replenishment.','Assign an owner to each material exception.']],value:['Review where inventory value is concentrated.','SAR '+money(m.value)+' is held in the illustrative stock shown. Value concentration can guide review effort; it does not establish recoverable savings.',['Pair value with movement and business need.','Prioritize the material groups that merit review.','Keep opportunities separate from completed recovery.']],age:['Investigate inactivity before deciding.','SAR '+money(m.aged)+' relates to materials with stock and no movement for more than 180 illustrative days. Inactivity alone is not an instruction to dispose.',['Validate future demand and technical criticality.','Review transfer, return or reuse options.','Route any disposition through the appropriate approval.']]};const message=messages[view];text('report-insight-title',message[0]);text('report-insight',message[1]);document.getElementById('report-actions').replaceChildren(...message[2].map(value=>{const li=document.createElement('li');li.textContent=value;return li;}));
+   document.getElementById('report-rows').replaceChildren(...model.ordered(data,view).slice(0,6).map(r=>{const tr=document.createElement('tr');[r.name,r.group,r.stock+' / '+r.min,r.days+' days',model.signal(r)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});return tr;}));
+  };
+  group.addEventListener('change',render);document.querySelectorAll('[data-report-view]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.reportView;document.querySelectorAll('[data-report-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render();}));
+  document.getElementById('export-report').addEventListener('click',()=>{const data=model.ordered(model.select(group.value),view),csv=[['Illustrative portfolio dataset - not client data'],['Material','Group','Stock','Minimum','Unit cost SAR','Days since movement','Stock value SAR','Review signal'],...data.map(r=>[r.name,r.group,r.stock,r.min,r.cost,r.days,r.stock*r.cost,model.signal(r)])].map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Nadeem Farooqui Illustrative Inventory View.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});render();
+ }
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer.unobserve(entry.target);}});},{threshold:.2});document.querySelectorAll('.motion-photo,.signal-sequence').forEach(item=>observer.observe(item));}
 })();
