@@ -1,0 +1,8 @@
+"Illustrative portfolio dataset - not client data"
+"Material","Group","Stock","Minimum","Unit cost SAR","Days since movement","Stock value SAR","Review signal"
+"Contactor","Electrical","3","6","340","40","1020","Below minimum"
+"Relay module","Electrical","20","8","120","30","2400","Within minimum"
+"Sensor unit","Electrical","0","5","210","90","0","Out of stock"
+"Control board","Electrical","7","3","950","280","6650","Inactive 180+ days"
+"Terminal block","Electrical","60","20","25","12","1500","Within minimum"
+"Power supply","Electrical","12","4","480","190","5760","Inactive 180+ days"

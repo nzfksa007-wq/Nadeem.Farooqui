@@ -1,0 +1,8 @@
+"Illustrative portfolio dataset - not client data"
+"Material","Group","Stock","Minimum","Unit cost SAR","Days since movement","Stock value SAR","Review signal"
+"Fastener pack","Consumables","80","30","18","20","1440","Within minimum"
+"Cable ties","Consumables","10","25","12","15","120","Below minimum"
+"Label roll","Consumables","6","6","55","70","330","Within minimum"
+"Protective sleeve","Consumables","40","15","16","95","640","Within minimum"
+"Lubricant cartridge","Consumables","18","8","40","220","720","Inactive 180+ days"
+"Cleaning kit","Consumables","0","4","65","150","0","Out of stock"

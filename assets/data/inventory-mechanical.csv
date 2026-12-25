@@ -1,0 +1,8 @@
+"Illustrative portfolio dataset - not client data"
+"Material","Group","Stock","Minimum","Unit cost SAR","Days since movement","Stock value SAR","Review signal"
+"Bearing kit","Mechanical","4","10","220","25","880","Below minimum"
+"Drive belt","Mechanical","0","8","90","50","0","Out of stock"
+"Guide roller","Mechanical","24","12","65","15","1560","Within minimum"
+"Coupling set","Mechanical","16","6","180","240","2880","Inactive 180+ days"
+"Seal pack","Mechanical","8","8","45","110","360","Within minimum"
+"Bracket set","Mechanical","35","10","75","365","2625","Inactive 180+ days"
