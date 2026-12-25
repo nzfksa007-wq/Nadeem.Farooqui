@@ -41,7 +41,7 @@
   const heat=Array.from({length:3},()=>[0,0,0]);data.filter(r=>r.stock>0).forEach(r=>{const value=r.stock*r.cost;heat[byAge(r)][value<500?0:value<=2000?1:2]++;});
   const heatMax=Math.max(...heat.flat(),1),values=['Low','Medium','High'];let heatSvg='',heatRows=[];
   values.forEach((v,i)=>heatSvg+=txt(137+i*87,30,v,'text-anchor="middle" class="category-label"'));
-  heat.forEach((row,r)=>{heatSvg+=txt(84,70+r*55,ageNames[r],'text-anchor="end" class="axis-label"');row.forEach((count,c)=>{const x=98+c*87,y=42+r*55,light=94-count/heatMax*61,detail=ageNames[r]+', '+values[c].toLowerCase()+' stock value: '+count+' stocked materials';heatSvg+=mark('rect','x="'+x+'" y="'+y+'" width="78" height="46" rx="3" fill="hsl(188 36% '+light+'%)"',detail)+txt(x+39,y+29,count,'text-anchor="middle" class="heat-count" fill="'+(light<50?'#ffffff':'#173247')+'"');heatRows.push([ageNames[r],values[c],count]);});});
+  heat.forEach((row,r)=>{heatSvg+=txt(84,70+r*55,ageNames[r],'text-anchor="end" class="axis-label"');row.forEach((count,c)=>{const x=98+c*87,y=42+r*55,light=94-count/heatMax*61,detail=ageNames[r]+', '+values[c].toLowerCase()+' stock value: '+count+' stocked materials';heatSvg+=mark('rect','x="'+x+'" y="'+y+'" width="78" height="46" rx="3" fill="hsl(188 36% '+light+'%)"',detail)+txt(x+39,y+29,count,'text-anchor="middle" class="heat-count" style="fill:'+(light<50?'#ffffff':'#173247')+'"');heatRows.push([ageNames[r],values[c],count]);});});
   heatSvg+=txt(98,225,'Cell value = number of stocked materials','class="axis-label"');
   draw('heat','Inactivity and stock value — illustrative material counts',heatSvg,['Inactivity','Value band','Materials'],heatRows);
   // Waterfall: opening plus five explicitly signed movements reconciles to closing.
