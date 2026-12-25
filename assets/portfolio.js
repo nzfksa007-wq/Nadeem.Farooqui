@@ -13,7 +13,7 @@ if (menuButton && nav) {
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
 const form = document.getElementById('contact-form');
-if (form) form.addEventListener('submit', event => {
+if (form && !form.querySelector('#inquiry-preview')) form.addEventListener('submit', event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
   const fields = new FormData(form);
