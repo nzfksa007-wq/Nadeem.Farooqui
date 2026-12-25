@@ -1,0 +1,48 @@
+/* Distinct chart types and precise SCM cursor assets. */
+@media(hover:hover) and (pointer:fine){
+ body{cursor:url("scm-cursor.svg") 2 2,auto}
+ body :is(a,button,summary,select,[role="button"]){cursor:url("scm-pointer.svg") 2 2,pointer}
+ body :is(input[type="text"],input[type="email"],input:not([type]),textarea,[contenteditable="true"]){cursor:text}
+ body :is(button:disabled,input:disabled,select:disabled){cursor:not-allowed}
+}
+.chart-gallery-section{padding-top:95px;padding-bottom:95px}
+.chart-gallery-heading{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:end;margin-bottom:40px}
+.chart-gallery-heading h2{font:500 clamp(43px,5.3vw,66px)/1.1 var(--display);letter-spacing:-.035em;color:#122d42;margin:14px 0}
+.chart-gallery-heading h2 em{color:#85632e;font-weight:500}
+.chart-gallery-heading>div>p:not(.eyebrow){font-size:16px;line-height:1.85;color:#53636e}
+.chart-gallery-heading .gallery-note{font-size:12px!important;color:#626b70!important}
+.gallery-filter{display:block;font-size:12px;color:#53636e;margin-top:20px;max-width:270px}
+.gallery-filter select{display:block;margin-top:7px;width:100%;padding:11px 12px;background:#fff;border:1px solid #bbb09b;color:#17374d;font-size:16px;min-height:44px;border-radius:0}
+.chart-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.analytics-card{padding:28px;background:#fffdf8;border:1px solid #d5ccbc;min-width:0}
+.analytics-card>.eyebrow{font-size:10px;color:#785b2b;margin:0 0 14px}
+.analytics-card h3{font:500 28px/1.2 var(--display);color:#15364b;margin:0 0 9px}
+.analytics-question{font-size:14px;color:#586b77;line-height:1.75;margin:0 0 16px}
+.analytics-plot{margin-block:20px 8px}
+.gallery-svg{display:block;width:100%;height:auto;overflow:visible}
+.gallery-svg text{font:12px var(--sans);fill:#435b6b}
+.gallery-svg .chart-gridline{stroke:#dcded8;stroke-width:1}
+.gallery-svg .axis-label{font-size:11px;fill:#61737e}
+.gallery-svg .category-label{font-size:11px;fill:#304c5e}
+.gallery-svg .small-category{font-size:10px;fill:#304c5e}
+.gallery-svg .legend-label{font-size:10px;fill:#536b78}
+.gallery-svg .donut-unit{font:11px var(--mono);fill:#6d7b81}
+.gallery-svg .donut-total{font:500 26px var(--display);fill:#15364b}
+.gallery-svg .heat-count{font-size:17px;font-weight:600}
+.gallery-svg [data-detail]{transition:opacity .15s,filter .15s}
+.gallery-svg [data-detail]:hover{filter:brightness(1.1)}
+.gallery-svg [data-detail]:focus-visible{outline:2px solid #9c6626;outline-offset:3px}
+.gallery-svg [data-detail][aria-pressed="true"]{stroke:#8b5b21;stroke-width:2}
+.chart-selection{min-height:48px;padding:11px 13px;background:#ece8dd;color:#294759;font-size:12px;line-height:1.8;margin:12px 0}
+.analytics-note{font-size:11px;color:#5e6e78;line-height:1.8;min-height:40px;margin:12px 0}
+.analytics-data{border-top:1px solid #d9d2c4;padding-top:14px;margin-top:16px}
+.analytics-data summary{font-size:13px;font-weight:600;color:#775525;min-height:30px}
+.analytics-data-wrap{overflow:auto;max-width:100%;margin-top:15px}
+.analytics-data table{width:100%;border-collapse:collapse;font-size:12px;text-align:left;min-width:280px}
+.analytics-data th,.analytics-data td{padding:10px 9px;border-bottom:1px solid #ded7c9;line-height:1.6}
+.analytics-data th{background:#eee9df;font-weight:600;color:#365163}
+.analytics-data td{color:#526974}
+@media(max-width:850px){.chart-gallery-heading{grid-template-columns:1fr;gap:20px}.chart-gallery-grid{grid-template-columns:1fr}.chart-gallery-heading>div>p:not(.eyebrow){max-width:650px}.analytics-card{padding:28px}.analytics-note{min-height:0}.chart-selection{min-height:0}}
+@media(max-width:500px){.chart-gallery-section{padding-block:65px}.analytics-card{padding:22px 18px}.analytics-card h3{font-size:26px}.chart-gallery-grid{gap:20px}.chart-gallery-heading h2{font-size:45px}.chart-gallery-heading>div>p:not(.eyebrow){font-size:15px}.gallery-svg .axis-label,.gallery-svg .category-label{font-size:12px}.gallery-svg .small-category,.gallery-svg .legend-label{font-size:11px}.gallery-filter{max-width:none}}
+@media(forced-colors:active){body,body *{cursor:auto!important}body :is(a,button,summary,select,[role="button"]){cursor:pointer!important}body :is(input,textarea){cursor:text!important}}
+@media(prefers-reduced-motion:reduce){.gallery-svg [data-detail]{transition:none}}
