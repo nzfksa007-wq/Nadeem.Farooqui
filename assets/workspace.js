@@ -3,6 +3,7 @@
  const api=window.SCMWorkspace,root=document.querySelector('[data-scm-workspace]');if(!api||!root)return;
  const state={view:'inventory',filters:{inventory:'all',planning:'all',warehouse:'all',logistics:'all'},selected:{}},colors=['#276f78','#b1833c','#a96549','#17374d'];
  const el=id=>document.getElementById(id),esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),fmt=value=>typeof value==='number'?new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(value):value;
+ const unit=(name,n)=>n===1?({materials:'material',shipments:'shipment',checks:'check'}[name]||name.replace(/^units /,'unit ')):name;
  const svg=(title,content)=>'<svg viewBox="0 0 400 180" class="ws-svg" role="group" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+content+'</svg>';
  const text=(x,y,value,extra='')=>'<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(value)+'</text>';
  const actionAttrs=item=>item.filter?' tabindex="0" role="button" data-ws-filter="'+esc(item.filter)+'"':item.selectId?' tabindex="0" role="button" data-ws-record="'+esc(item.selectId)+'"':'';
@@ -11,7 +12,7 @@
   let graphic='',headers=[],rows=[];
   if(c.kind==='stack'){
    const total=c.items.reduce((s,r)=>s+r.value,0);let offset=18;
-   c.items.forEach((r,i)=>{const width=total?r.value/total*364:0;if(width>0)graphic+=mark('rect','x="'+offset+'" y="37" width="'+width+'" height="38" rx="0" fill="'+colors[r.color??i]+'"',r,r.label+': '+r.value+' '+c.unit);offset+=width;const x=18+i*125;graphic+='<rect x="'+x+'" y="107" width="9" height="9" fill="'+colors[r.color??i]+'"/>'+text(x+15,115,r.label,'class="ws-legend-label"')+text(x+15,139,fmt(r.value),'class="ws-chart-value"');});
+   c.items.forEach((r,i)=>{const width=total?r.value/total*364:0;if(width>0)graphic+=mark('rect','x="'+offset+'" y="37" width="'+width+'" height="38" rx="0" fill="'+colors[r.color??i]+'"',r,r.label+': '+r.value+' '+unit(c.unit,r.value));offset+=width;const x=18+i*125;graphic+='<rect x="'+x+'" y="107" width="9" height="9" fill="'+colors[r.color??i]+'"/>'+text(x+15,115,r.label,'class="ws-legend-label"')+text(x+15,139,fmt(r.value),'class="ws-chart-value"');});
    graphic=svg(c.title,graphic);headers=['Stock / check status',c.unit];rows=c.items.map(r=>[r.label,r.value]);
   }else if(c.kind==='donut'){
    const total=c.items.reduce((s,r)=>s+r.value,0),circ=2*Math.PI*48;let offset=0;
@@ -24,7 +25,7 @@
    points.forEach(([x,y],i)=>{graphic+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#b1833c"><title>'+esc(c.labels[i]+': '+c.values[i]+' units')+'</title></circle>'+text(x,154,c.labels[i],'text-anchor="middle" class="ws-small-label"');});graphic=svg(c.title,graphic);headers=['Illustrative month','Demand units'];rows=c.labels.map((m,i)=>[m,c.values[i]]);
   }else if(c.kind==='bars'){
    const max=Math.max(...c.items.map(r=>r.value),1),gap=Math.min(31,135/Math.max(c.items.length,1));
-   c.items.forEach((r,i)=>{const y=23+i*gap;graphic+=text(130,y+12,r.label,'text-anchor="end" class="ws-small-label"');if(r.value>0)graphic+=mark('rect','x="141" y="'+y+'" width="'+(r.value/max*190)+'" height="16" fill="'+colors[r.color??i%3]+'"',r,r.label+': '+r.value+' '+c.unit);graphic+=text(343,y+12,fmt(r.value),'class="ws-small-label"');});graphic=svg(c.title,graphic);headers=['Item / status',c.unit];rows=c.items.map(r=>[r.label,r.value]);
+   c.items.forEach((r,i)=>{const y=23+i*gap;graphic+=text(130,y+12,r.label,'text-anchor="end" class="ws-small-label"');if(r.value>0)graphic+=mark('rect','x="141" y="'+y+'" width="'+(r.value/max*190)+'" height="16" fill="'+colors[r.color??i%3]+'"',r,r.label+': '+r.value+' '+unit(c.unit,r.value));graphic+=text(343,y+12,fmt(r.value),'class="ws-small-label"');});graphic=svg(c.title,graphic);headers=['Item / status',c.unit];rows=c.items.map(r=>[r.label,r.value]);
   }else if(c.kind==='flow'){
    graphic='<div class="ws-flow" role="group" aria-label="Filter by warehouse process stage">'+c.items.map(r=>'<button type="button" data-ws-filter="'+esc(r.filter)+'"><span>'+esc(r.label)+'</span><strong>'+r.value+'</strong><small>checks</small></button>').join('')+'</div>';headers=['Process stage','Checks'];rows=c.items.map(r=>[r.label,r.value]);
   }else{
